@@ -1,0 +1,1808 @@
+/* =========================================
+   OUR LITTLE UNIVERSE
+   Vintage Romantic Scrapbook Theme
+   Aged Beige • Warm Paper • Dusty Rose • Baby Blue
+========================================= */
+
+/* ---------- 1. BASE & COLOR PALETTE ---------- */
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #59483f;
+  background: #eadbca;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  /* Background: deeper aged beige, not flat pale cream */
+  --cream: #eadbca;
+  --cream-light: #f2e7da;
+  --cream-deep: #dfcbb7;
+
+  /* Paper surfaces */
+  --paper: #fffaf1;
+  --paper-warm: #f8efe4;
+  --paper-deep: #e8d7c5;
+
+  /* Romantic accents */
+  --pink: #ead2cc;
+  --pink-dark: #d4aaa4;
+  --rose: #b8797d;
+  --rose-dark: #905e64;
+
+  /* Kusuma's favorite color: use as an accent */
+  --blue: #b9dceb;
+  --blue-light: #d9edf4;
+  --blue-cyan: #91c7df;
+  --blue-dark: #6f9fb2;
+
+  /* Text and borders */
+  --brown: #59483f;
+  --brown-soft: #725d51;
+  --muted: #927b6e;
+  --line: #ddc9b8;
+  --shadow: rgba(76, 54, 43, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--cream);
+  color: var(--brown);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--blue-dark);
+  outline-offset: 4px;
+}
+
+
+/* ---------- 2. VINTAGE PAPER BACKGROUND ---------- */
+
+main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+
+  background-color: var(--cream);
+
+  background-image:
+    /* Natural light falling on old paper */
+    radial-gradient(
+      ellipse at 8% 5%,
+      rgba(255, 252, 245, 0.88) 0%,
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 92% 15%,
+      rgba(207, 177, 148, 0.32) 0%,
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 12% 62%,
+      rgba(185, 220, 235, 0.22) 0%,
+      transparent 32%
+    ),
+    radial-gradient(
+      ellipse at 88% 48%,
+      rgba(217, 237, 244, 0.22) 0%,
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 82% 88%,
+      rgba(205, 155, 146, 0.22) 0%,
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 48% 48%,
+      rgba(255, 250, 241, 0.46) 0%,
+      transparent 68%
+    ),
+    /* Tiny irregular paper speckles */
+    radial-gradient(
+      circle,
+      rgba(103, 76, 55, 0.12) 0.75px,
+      transparent 1.2px
+    ),
+    /* Warm beige base gradient */
+    linear-gradient(
+      135deg,
+      #e8d8c6 0%,
+      #f1e5d7 42%,
+      #e5d2bf 100%
+    );
+
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    23px 23px,
+    auto;
+
+  background-attachment: fixed;
+}
+
+/* Paper fibers */
+main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.34;
+
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 4px,
+      rgba(104, 77, 58, 0.07) 5px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 7px,
+      rgba(104, 77, 58, 0.045) 8px,
+      transparent 9px
+    ),
+    radial-gradient(
+      circle,
+      rgba(105, 78, 59, 0.15) 0.65px,
+      transparent 1px
+    );
+
+  background-size: auto, auto, 13px 15px;
+  mix-blend-mode: multiply;
+}
+
+/* Small scrapbook doodles along the side */
+main::after {
+  content: "✿\A♡\A✧\A❀\A♡\A✳\A✿\A♡\A✧";
+  white-space: pre;
+  position: fixed;
+  top: 65px;
+  left: 12px;
+  width: 38px;
+  height: calc(100vh - 80px);
+  z-index: 0;
+  pointer-events: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  color: var(--blue-dark);
+  opacity: 0.34;
+  font-size: 19px;
+  line-height: 4.5;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+main > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fine grain overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.075;
+  z-index: 20;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+
+/* ---------- 3. NAVIGATION ---------- */
+
+.nav {
+  height: 76px;
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid rgba(164, 132, 109, 0.25);
+
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-style: italic;
+
+  display: flex;
+  gap: 9px;
+  align-items: center;
+
+  color: var(--rose-dark);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: var(--muted);
+}
+
+.nav-links a {
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--rose-dark);
+}
+
+.music-button {
+  border: 1px solid var(--blue-cyan);
+  border-radius: 30px;
+  background: rgba(255, 250, 242, 0.82);
+  color: var(--blue-dark);
+  padding: 9px 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 11px;
+  transition: 0.25s ease;
+}
+
+.music-button:hover,
+.music-button.playing {
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  border-color: var(--blue-cyan);
+}
+
+
+/* ---------- 4. GENERAL SECTIONS ---------- */
+
+.section {
+  max-width: 1080px;
+  margin: auto;
+  padding: 110px 28px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.19em;
+  color: var(--rose);
+  text-transform: uppercase;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+
+/* ---------- 5. HERO ---------- */
+
+.hero {
+  min-height: 790px;
+  text-align: center;
+  position: relative;
+  padding-top: 88px;
+  padding-bottom: 90px;
+}
+
+.hero-intro {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin: 22px auto 17px;
+
+  font: 500 clamp(58px, 8vw, 104px)/0.98 "Playfair Display", serif;
+  letter-spacing: -0.055em;
+  color: var(--brown);
+  overflow-wrap: anywhere;
+}
+
+.hero h1 em {
+  display: inline-block;
+  max-width: 100%;
+  font-weight: 500;
+  color: var(--rose);
+}
+
+h1 em,
+h2 em {
+  font-weight: 500;
+  color: var(--rose);
+}
+
+.hero-copy {
+  max-width: 540px;
+  margin: 0 auto;
+  font: italic 16px/1.6 "Playfair Display", serif;
+  color: var(--muted);
+}
+
+.pill-link,
+.dark-pill,
+.outline-pill {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 19px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  transition: 0.25s ease;
+}
+
+.pill-link {
+  background: var(--rose-dark);
+  color: var(--paper);
+  margin-top: 25px;
+  box-shadow: 0 7px 20px rgba(149, 103, 107, 0.18);
+}
+
+.pill-link:hover,
+.dark-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(149, 103, 107, 0.22);
+}
+
+/* Hero collage area */
+.hero-collage {
+  width: min(610px, 92vw);
+  height: 270px;
+  margin: 48px auto 0;
+  position: relative;
+}
+
+.hero-photo-wrap {
+  position: absolute;
+  width: 225px;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%) rotate(-4deg);
+  z-index: 2;
+  transition: transform 0.35s ease;
+}
+
+.hero-photo-wrap:hover {
+  transform: translateX(-50%) translateY(-8px) rotate(-1deg);
+}
+
+.hero-photo {
+  width: 100%;
+}
+
+.photo-frame {
+  background: #fffdf7;
+  border: 1px solid rgba(190, 168, 145, 0.48);
+  padding: 10px 10px 30px;
+
+  box-shadow:
+    2px 5px 12px rgba(89, 72, 63, 0.13),
+    0 1px 3px rgba(89, 72, 63, 0.08);
+
+  position: relative;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 150px;
+}
+
+.photo-placeholder {
+  min-height: 165px;
+  height: 100%;
+
+  background: linear-gradient(140deg, var(--blue-light), var(--pink));
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 7px;
+
+  color: var(--blue-dark);
+  font-size: 11px;
+  text-align: center;
+  padding: 12px;
+}
+
+.photo-placeholder small {
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.photo-caption {
+  font: italic 12px "Playfair Display", serif;
+  text-align: center;
+  margin: 9px 0 0;
+  color: var(--muted);
+}
+
+.hero-photo img {
+  height: 175px;
+  min-height: 175px;
+}
+
+/* Baby-blue washi tape */
+.tape {
+  position: absolute;
+  width: 76px;
+  height: 21px;
+  background: rgba(157, 207, 226, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  z-index: 4;
+  top: -8px;
+  left: calc(50% - 38px);
+  transform: rotate(-7deg);
+  box-shadow: 0 2px 6px rgba(89, 72, 63, 0.12);
+}
+
+/* Handwritten note */
+.hero-note {
+  position: absolute;
+  right: 12px;
+  top: 65px;
+  transform: rotate(7deg);
+
+  font: italic 17px/1.35 "Playfair Display", serif;
+  color: var(--blue-dark);
+  text-align: left;
+}
+
+/* Heart and little sparkles */
+.doodle-heart {
+  position: absolute;
+  left: 75px;
+  top: 90px;
+  font-size: 52px;
+  color: var(--rose);
+  transform: rotate(-15deg);
+}
+
+.hero-sparkle {
+  position: absolute;
+  color: var(--blue-dark);
+  font-size: 26px;
+  opacity: 0.8;
+}
+
+.sparkle-left {
+  left: 105px;
+  top: 15px;
+  transform: rotate(-12deg);
+}
+
+.sparkle-right {
+  right: 75px;
+  bottom: 65px;
+  color: var(--rose);
+}
+
+/* Round scrapbook stickers */
+.hero-sticker {
+  position: absolute;
+  border: 1px solid var(--blue-cyan);
+  color: var(--blue-dark);
+  border-radius: 50%;
+  width: 92px;
+  height: 92px;
+
+  display: grid;
+  place-items: center;
+
+  font: italic 13px/1.2 "Playfair Display", serif;
+  text-align: center;
+
+  transform: rotate(-12deg);
+  background: rgba(255, 250, 242, 0.72);
+
+  box-shadow: 2px 4px 12px rgba(89, 72, 63, 0.08);
+}
+
+.sticker-one {
+  top: 115px;
+  left: 7%;
+}
+
+.sticker-two {
+  right: 7%;
+  top: 380px;
+  transform: rotate(10deg);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  right: 0;
+
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+
+/* ---------- 6. ANNIVERSARY COUNTER ---------- */
+
+.counter-wrap {
+  padding: 15px 28px 75px;
+}
+
+.counter-card {
+  max-width: 620px;
+  margin: auto;
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(160, 125, 96, 0.08) 0.7px,
+      transparent 1px
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 250, 242, 0.97),
+      rgba(232, 215, 197, 0.86)
+    );
+
+  background-size: 15px 15px, auto;
+  border: 1px solid rgba(145, 199, 223, 0.82);
+  padding: 35px 20px;
+  border-radius: 4px;
+  position: relative;
+
+  box-shadow:
+    0 8px 25px rgba(89, 72, 63, 0.09),
+    inset 0 0 25px rgba(255, 255, 255, 0.5);
+}
+
+.counter-number {
+  font: 500 64px "Playfair Display", serif;
+  color: var(--rose-dark);
+  margin-top: 8px;
+}
+
+.counter-card > p {
+  font: italic 15px "Playfair Display", serif;
+  margin: 0;
+  color: var(--muted);
+}
+
+.counter-divider {
+  margin: 20px auto 14px;
+  width: 120px;
+  border-top: 1px solid var(--blue-cyan);
+  position: relative;
+}
+
+.counter-divider span {
+  position: relative;
+  top: -13px;
+  background: var(--paper);
+  padding: 0 10px;
+  color: var(--blue-dark);
+}
+
+.next-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+
+/* ---------- 7. SECTION HEADINGS ---------- */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.section-heading h2,
+.quiz-card h2,
+.letter-section h2 {
+  font: 500 clamp(42px, 6vw, 66px)/1.05 "Playfair Display", serif;
+  letter-spacing: -0.04em;
+  margin: 16px 0;
+}
+
+.section-heading > p,
+.letter-intro {
+  font: italic 15px "Playfair Display", serif;
+  color: var(--muted);
+}
+
+
+/* ---------- 8. OUR STORY TIMELINE ---------- */
+
+.story-section {
+  padding-top: 90px;
+}
+
+.timeline {
+  max-width: 850px;
+  margin: auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed var(--blue-cyan);
+}
+
+.memory {
+  width: 50%;
+  min-height: 270px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+
+  padding: 0 42px 45px 0;
+  position: relative;
+}
+
+.memory.right {
+  margin-left: 50%;
+  padding: 0 0 45px 42px;
+}
+
+.memory-copy h3 {
+  font: 500 24px/1.1 "Playfair Display", serif;
+  margin: 10px 0;
+}
+
+.memory-copy p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.memory-date,
+.memory-tag {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.memory-tag {
+  font-size: 9px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.memory-photo {
+  transform: rotate(-3deg);
+}
+
+.memory.right .memory-photo {
+  transform: rotate(3deg);
+}
+
+.memory-photo img {
+  height: 150px;
+}
+
+.memory-photo:hover,
+.memory.right .memory-photo:hover {
+  z-index: 5;
+  transform: translateY(-9px) rotate(0deg) scale(1.04);
+  box-shadow: 0 20px 35px rgba(92, 57, 53, 0.2);
+}
+
+.memory-photo .photo-frame {
+  background: var(--paper);
+  border: 1px solid #e8d9ca;
+  box-shadow: 3px 6px 15px rgba(89, 72, 63, 0.13);
+}
+
+.timeline-dot {
+  position: absolute;
+  right: -14px;
+  top: 42%;
+  width: 28px;
+  height: 28px;
+
+  border-radius: 50%;
+  background: var(--blue-light);
+  border: 1px solid var(--blue-cyan);
+
+  display: grid;
+  place-items: center;
+
+  font-size: 9px;
+  color: var(--blue-dark);
+  z-index: 1;
+}
+
+.memory.right .timeline-dot {
+  right: auto;
+  left: -14px;
+}
+
+
+/* ---------- 9. PHOTO GALLERY ---------- */
+
+.gallery-section {
+  padding-top: 70px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 850px;
+  margin: auto;
+}
+
+.gallery-item {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  position: relative;
+  text-align: left;
+}
+
+.gallery-item:nth-child(2),
+.gallery-item:nth-child(5) {
+  margin-top: 48px;
+}
+
+.gallery-item:nth-child(3),
+.gallery-item:nth-child(6) {
+  margin-top: 15px;
+}
+
+.gallery-item .photo-frame {
+  background: var(--paper);
+  border: 1px solid #e8d9ca;
+  box-shadow: 3px 6px 15px rgba(89, 72, 63, 0.13);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.gallery-item:hover .photo-frame {
+  transform: translateY(-12px) rotate(2deg) scale(1.045);
+  box-shadow: 0 20px 35px rgba(89, 72, 63, 0.18);
+}
+
+.gallery-item:nth-child(even):hover .photo-frame {
+  transform: translateY(-12px) rotate(-2deg) scale(1.045);
+}
+
+.gallery-item img {
+  height: 220px;
+}
+
+.gallery-index {
+  position: absolute;
+  right: -8px;
+  top: -10px;
+
+  background: var(--blue-dark);
+  color: var(--paper);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+}
+
+
+/* ---------- 10. MINI QUIZ ---------- */
+
+.quiz-section {
+  padding-top: 70px;
+  padding-bottom: 100px;
+}
+
+.quiz-card {
+  max-width: 760px;
+  margin: auto;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(160, 125, 96, 0.08) 0.7px,
+      transparent 1px
+    ),
+    linear-gradient(135deg, #fffaf2, #f0e2d4);
+
+  background-size: 15px 15px, auto;
+  padding: 55px clamp(22px, 6vw, 65px);
+  text-align: center;
+  border: 1px solid var(--line);
+  position: relative;
+
+  box-shadow: 5px 8px 22px rgba(89, 72, 63, 0.1);
+}
+
+.quiz-card::before,
+.quiz-card::after {
+  content: "✳";
+  position: absolute;
+  color: var(--blue-cyan);
+  font-size: 26px;
+}
+
+.quiz-card::before {
+  top: 17px;
+  left: 20px;
+}
+
+.quiz-card::after {
+  bottom: 17px;
+  right: 20px;
+}
+
+.quiz-card h2 {
+  font-size: 48px;
+  margin-bottom: 40px;
+}
+
+.quiz-question {
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+.quiz-question > p {
+  font: 500 17px "Playfair Display", serif;
+}
+
+.quiz-question > p span {
+  font: 10px "DM Sans", sans-serif;
+  color: var(--blue-dark);
+  margin-right: 8px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quiz-options button {
+  border: 1px solid var(--blue-cyan);
+  background: var(--paper);
+  border-radius: 3px;
+  padding: 11px;
+  font-size: 11px;
+  text-align: left;
+  color: var(--brown);
+  transition: 0.2s;
+}
+
+.quiz-options button:hover,
+.quiz-options button.chosen {
+  background: var(--blue-dark);
+  color: white;
+  border-color: var(--blue-dark);
+}
+
+.answer-hint {
+  display: block;
+  margin-top: 8px;
+  color: var(--rose-dark);
+  font-size: 10px;
+}
+
+.dark-pill {
+  background: var(--brown);
+  color: var(--paper);
+  margin-top: 25px;
+}
+
+.dark-pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.quiz-result h3 {
+  font: 32px "Playfair Display", serif;
+  margin: 5px;
+}
+
+.quiz-result p {
+  font: italic 14px "Playfair Display", serif;
+}
+
+.result-heart {
+  font-size: 50px;
+  color: var(--rose);
+}
+
+.text-button {
+  background: transparent;
+  border: 0;
+  color: var(--blue-dark);
+  text-decoration: underline;
+  font-size: 12px;
+}
+
+
+/* ---------- 11. LOVE LETTER ---------- */
+
+.letter-section {
+  text-align: center;
+  padding-top: 50px;
+  padding-bottom: 110px;
+  position: relative;
+}
+
+.letter-deco {
+  font-size: 42px;
+  color: var(--blue-cyan);
+  margin-bottom: 25px;
+}
+
+.letter-intro {
+  margin-bottom: 35px;
+}
+
+.envelope {
+  width: 260px;
+  height: 165px;
+  background: var(--blue);
+  border: 1px solid var(--blue-cyan);
+  position: relative;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+
+  color: var(--blue-dark);
+  box-shadow: 0 10px 24px rgba(104, 65, 60, 0.12);
+  transition: transform 0.25s;
+}
+
+.envelope:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--blue-light);
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  border-bottom: 1px solid var(--blue-cyan);
+}
+
+.envelope-heart,
+.envelope span,
+.envelope small {
+  position: relative;
+  z-index: 1;
+}
+
+.envelope span {
+  font: italic 17px "Playfair Display", serif;
+}
+
+.envelope small {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.envelope-heart {
+  color: var(--rose);
+  margin-top: 20px;
+}
+
+
+/* ---------- 12. SECRET MESSAGE ---------- */
+
+.secret-section {
+  background: linear-gradient(
+    120deg,
+    rgba(217, 237, 244, 0.72),
+    rgba(255, 250, 242, 0.94)
+  );
+
+  padding: 60px 28px;
+  border-top: 1px dashed var(--blue-cyan);
+  border-bottom: 1px dashed var(--blue-cyan);
+}
+
+.secret-inner {
+  max-width: 800px;
+  margin: auto;
+
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 15px;
+  align-items: center;
+
+  color: var(--blue-dark);
+}
+
+.secret-inner h2 {
+  font: 27px "Playfair Display", serif;
+  margin: 5px 0;
+}
+
+.secret-inner p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.outline-pill {
+  border: 1px solid var(--blue-dark);
+  background: transparent;
+  color: var(--blue-dark);
+}
+
+.outline-pill:hover {
+  background: var(--blue-light);
+  transform: translateY(-3px);
+}
+
+.secret-message {
+  grid-column: 2 / 4;
+  background: var(--paper);
+  padding: 18px;
+  font: italic 16px/1.6 "Playfair Display", serif;
+  margin-top: 8px;
+  border-left: 2px solid var(--blue-cyan);
+  color: var(--brown);
+}
+
+
+/* ---------- 13. FOOTER ---------- */
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px;
+
+  font: italic 13px "Playfair Display", serif;
+  color: var(--rose-dark);
+}
+
+
+/* ---------- 14. MODALS ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(53, 37, 35, 0.72);
+  z-index: 30;
+
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.letter-modal,
+.photo-modal {
+  width: min(540px, 100%);
+  position: relative;
+  animation: pop 0.25s ease;
+}
+
+.close-button {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+
+  border: 0;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+
+  background: var(--paper);
+  color: var(--brown);
+
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+.letter-paper {
+  background: var(--paper);
+  padding: 45px clamp(25px, 7vw, 60px);
+  box-shadow: 0 20px 70px rgba(28, 16, 16, 0.33);
+  position: relative;
+}
+
+.letter-flower {
+  text-align: center;
+  color: var(--blue-dark);
+  font-size: 25px;
+}
+
+.letter-paper h2 {
+  font: italic 28px "Playfair Display", serif;
+  color: var(--rose-dark);
+}
+
+.letter-paper p {
+  white-space: pre-line;
+  font: 15px/1.9 "Playfair Display", serif;
+  color: var(--brown);
+}
+
+.letter-sign {
+  text-align: right;
+  font: italic 17px "Playfair Display", serif;
+  color: var(--rose);
+  margin-top: 25px;
+}
+
+.photo-modal {
+  max-width: 520px;
+}
+
+.photo-modal .photo-frame {
+  padding: 13px 13px 35px;
+}
+
+.photo-modal img {
+  max-height: 70vh;
+  min-height: 250px;
+}
+
+/* Modal animation */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ---------- 15. RESPONSIVE / MOBILE ---------- */
+
+@media (max-width: 700px) {
+  .nav {
+    height: 64px;
+    padding: 0 17px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .section {
+    padding: 75px 20px;
+  }
+
+  .hero {
+    min-height: 740px;
+    padding-top: 82px;
+    padding-bottom: 75px;
+  }
+
+  .hero h1 {
+    font-size: clamp(46px, 11vw, 70px);
+    line-height: 1.02;
+    max-width: 100%;
+    padding: 0 5px;
+  }
+
+  .hero-copy {
+    font-size: 14px;
+    max-width: 310px;
+  }
+
+  .hero-sticker {
+    width: 66px;
+    height: 66px;
+    font-size: 9px;
+  }
+
+  .sticker-one {
+    left: 2%;
+    top: 25px;
+  }
+
+  .sticker-two {
+    right: 1%;
+    top: 325px;
+  }
+
+  .hero-collage {
+    width: 100%;
+    height: 245px;
+    margin-top: 42px;
+  }
+
+  .hero-photo-wrap {
+    width: 190px;
+  }
+
+  .hero-photo img {
+    height: 150px;
+    min-height: 150px;
+  }
+
+  .hero-note {
+    right: -3px;
+    top: 75px;
+    font-size: 12px;
+  }
+
+  .doodle-heart {
+    left: 1px;
+    top: 100px;
+    font-size: 38px;
+  }
+
+  .sparkle-left {
+    left: 20px;
+  }
+
+  .sparkle-right {
+    right: 10px;
+    bottom: 35px;
+  }
+
+  .hero-bottom {
+    bottom: 20px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    padding: 0 15px;
+  }
+
+  .counter-wrap {
+    padding: 0 18px 50px;
+  }
+
+  .counter-card {
+    padding: 28px 12px;
+  }
+
+  .counter-number {
+    font-size: 54px;
+  }
+
+  /* Timeline mobile */
+  .timeline::before {
+    left: 10px;
+  }
+
+  .memory,
+  .memory.right {
+    width: 100%;
+    margin: 0;
+    padding: 0 0 40px 40px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .timeline-dot,
+  .memory.right .timeline-dot {
+    left: -4px;
+    right: auto;
+    top: 35%;
+  }
+
+  .memory-copy h3 {
+    font-size: 20px;
+  }
+
+  .memory-copy p {
+    font-size: 11px;
+  }
+
+  .memory-photo img {
+    height: 130px;
+  }
+
+  /* Gallery mobile */
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .gallery-item:nth-child(2),
+  .gallery-item:nth-child(5),
+  .gallery-item:nth-child(3),
+  .gallery-item:nth-child(6) {
+    margin-top: 0;
+  }
+
+  .gallery-item:nth-child(even) {
+    margin-top: 30px;
+  }
+
+  .gallery-item img {
+    height: 175px;
+  }
+
+  /* Quiz mobile */
+  .quiz-card {
+    padding: 45px 18px;
+  }
+
+  .quiz-card h2 {
+    font-size: 37px;
+  }
+
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  /* Letter */
+  .letter-section h2 {
+    font-size: 44px;
+  }
+
+  /* Secret message mobile */
+  .secret-inner {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .secret-inner .outline-pill {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .secret-message {
+    grid-column: 1 / 3;
+  }
+
+  /* Footer mobile */
+  footer {
+    font-size: 11px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  /* Side decorations mobile */
+  main::after {
+    left: 3px;
+    font-size: 14px;
+    opacity: 0.16;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-sticker {
+    width: 56px;
+    height: 56px;
+    font-size: 8px;
+  }
+
+  .hero-note {
+    right: -8px;
+    font-size: 10px;
+  }
+
+  .hero-photo-wrap {
+    width: 172px;
+  }
+
+  .memory,
+  .memory.right {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-photo {
+    max-width: 190px;
+  }
+}
+
+
+/* ---------- 16. ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   SCRAPBOOK UPGRADE — KUSUMA EDITION
+   Paste this at the VERY BOTTOM of style.css
+========================================= */
+
+/* 1. TIGA WARNA UTAMA BACKGROUND */
+main {
+  background-color: #eadbca;
+  background-image:
+    radial-gradient(
+      ellipse at 8% 8%,
+      rgba(238, 190, 190, 0.58) 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 92% 18%,
+      rgba(166, 213, 232, 0.52) 0%,
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 50% 55%,
+      rgba(255, 248, 235, 0.65) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 10% 88%,
+      rgba(220, 177, 179, 0.38) 0%,
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 90% 82%,
+      rgba(166, 213, 232, 0.38) 0%,
+      transparent 34%
+    ),
+    linear-gradient(
+      135deg,
+      #e9d8c7 0%,
+      #f2e5d8 48%,
+      #e7d5c5 100%
+    );
+
+  background-attachment: fixed;
+}
+
+/* 2. KERTAS BERTUMPUK DI BELAKANG SECTION */
+.story-section,
+.gallery-section,
+.letter-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.story-section::before,
+.gallery-section::before,
+.letter-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 28px 12px;
+  background:
+    radial-gradient(
+      circle,
+      rgba(125, 91, 65, 0.08) 0.7px,
+      transparent 1px
+    ),
+    #fff8ed;
+  background-size: 14px 14px, auto;
+  border: 1px solid rgba(177, 145, 117, 0.3);
+  box-shadow: 5px 9px 22px rgba(76, 54, 43, 0.09);
+
+  /* Pinggiran kertas tidak rata */
+  clip-path: polygon(
+    1% 1%, 12% 1.5%, 24% 0.5%, 37% 1.4%,
+    51% 0.5%, 65% 1.5%, 78% 0.5%, 99% 1%,
+    98.5% 18%, 99.5% 35%, 98.5% 52%,
+    99.5% 70%, 98.5% 99%,
+    83% 98.5%, 68% 99.5%, 52% 98.5%,
+    36% 99.5%, 20% 98.5%, 1% 99%,
+    1.5% 80%, 0.5% 62%, 1.5% 43%, 0.5% 22%
+  );
+}
+
+/* 3. DEKORASI TAPE DI ATAS LEMBARAN */
+.story-section::after,
+.gallery-section::after,
+.letter-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 17px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(157, 207, 226, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 5px rgba(89, 72, 63, 0.08);
+}
+
+/* 4. HERO: KERTAS FOTO BERTUMPUK */
+.hero-collage::before {
+  content: "";
+  position: absolute;
+  width: 205px;
+  height: 235px;
+  left: calc(50% - 105px);
+  top: 14px;
+  background: #f5deda;
+  border: 1px solid rgba(190, 150, 140, 0.35);
+  transform: rotate(8deg);
+  box-shadow: 3px 7px 14px rgba(89, 72, 63, 0.12);
+}
+
+.hero-collage::after {
+  content: "a little piece of my heart ♡";
+  position: absolute;
+  left: 4%;
+  bottom: 8px;
+  padding: 10px 15px;
+  background: #d9edf4;
+  color: #6f9fb2;
+  font: italic 12px "Playfair Display", serif;
+  transform: rotate(-8deg);
+  box-shadow: 2px 4px 9px rgba(89, 72, 63, 0.1);
+  z-index: 3;
+}
+
+/* 5. POLAROID LEBIH TERASA SEPERTI FOTO TEMPELAN */
+.photo-frame {
+  border: 1px solid rgba(190, 168, 145, 0.6);
+  box-shadow:
+    3px 7px 12px rgba(89, 72, 63, 0.14),
+    0 1px 3px rgba(89, 72, 63, 0.08);
+}
+
+.gallery-item:nth-child(odd) .photo-frame {
+  transform: rotate(-3deg);
+}
+
+.gallery-item:nth-child(even) .photo-frame {
+  transform: rotate(3deg);
+}
+
+/* 6. SOBEKAN KERTAS PADA KARTU QUIZ */
+.quiz-card {
+  border: 1px solid rgba(177, 145, 117, 0.42);
+  background:
+    radial-gradient(
+      circle,
+      rgba(125, 91, 65, 0.09) 0.7px,
+      transparent 1px
+    ),
+    linear-gradient(145deg, #fffaf2, #f2e1d8);
+  background-size: 14px 14px, auto;
+  box-shadow: 6px 10px 25px rgba(89, 72, 63, 0.13);
+}
+
+/* 7. COUNTER SEPERTI KERTAS CATATAN */
+.counter-card {
+  background:
+    radial-gradient(
+      circle,
+      rgba(125, 91, 65, 0.09) 0.7px,
+      transparent 1px
+    ),
+    linear-gradient(140deg, #fffaf2, #f4e3df 58%, #e2eff2);
+  background-size: 14px 14px, auto;
+  border: 1px solid rgba(145, 199, 223, 0.8);
+  box-shadow:
+    4px 8px 20px rgba(89, 72, 63, 0.12),
+    inset 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* 8. BUNGA DAN AKSEN SCRAPBOOK */
+.section-heading {
+  position: relative;
+}
+
+.section-heading::after {
+  content: "✿";
+  display: block;
+  margin-top: 18px;
+  color: var(--blue-dark);
+  font-size: 22px;
+  opacity: 0.8;
+}
+
+.memory-copy {
+  position: relative;
+  padding: 15px;
+  background: rgba(255, 250, 242, 0.72);
+  border: 1px dashed rgba(183, 121, 125, 0.45);
+  box-shadow: 2px 4px 10px rgba(89, 72, 63, 0.06);
+}
+
+/* 9. MOBILE ADJUSTMENTS */
+@media (max-width: 700px) {
+  main {
+    background-attachment: scroll;
+  }
+
+  .story-section::before,
+  .gallery-section::before,
+  .letter-section::before {
+    inset: 25px 5px;
+  }
+
+  .hero-collage::before {
+    width: 175px;
+    height: 210px;
+    left: calc(50% - 90px);
+  }
+
+  .hero-collage::after {
+    left: 0;
+    bottom: 0;
+    font-size: 9px;
+    padding: 8px;
+  }
+
+  .memory-copy {
+    padding: 10px;
+  }
+
+  .section-heading::after {
+    margin-top: 12px;
+  }
+}
+
+/* =========================================
+   SCRAPBOOK PAPER — SUBTLE GRID TEXTURE
+========================================= */
+
+/* Grid pada lembar kertas utama */
+.story-section::before,
+.gallery-section::before,
+.letter-section::before {
+  background-image:
+    /* Garis grid utama setiap 5 kotak */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 119px,
+      rgba(111, 159, 178, 0.10) 119px,
+      rgba(111, 159, 178, 0.10) 120px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 119px,
+      rgba(111, 159, 178, 0.10) 119px,
+      rgba(111, 159, 178, 0.10) 120px
+    ),
+
+    /* Kotak-kotak kecil */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 23px,
+      rgba(111, 159, 178, 0.13) 23px,
+      rgba(111, 159, 178, 0.13) 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 23px,
+      rgba(111, 159, 178, 0.13) 23px,
+      rgba(111, 159, 178, 0.13) 24px
+    );
+
+  background-color: #fffaf1;
+}
+
+/* Grid kecil pada kartu anniversary */
+.counter-card {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 23px,
+      rgba(111, 159, 178, 0.10) 23px,
+      rgba(111, 159, 178, 0.10) 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 23px,
+      rgba(111, 159, 178, 0.10) 23px,
+      rgba(111, 159, 178, 0.10) 24px
+    ),
+    linear-gradient(135deg, #fffaf1, #f7eee8);
+}
+
+/* Grid lembut pada kartu quiz */
+.quiz-card {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 23px,
+      rgba(111, 159, 178, 0.09) 23px,
+      rgba(111, 159, 178, 0.09) 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 23px,
+      rgba(111, 159, 178, 0.09) 23px,
+      rgba(111, 159, 178, 0.09) 24px
+    ),
+    linear-gradient(135deg, #fffaf1, #f5e8e1);
+}
+.photo-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* END SCRAPBOOK UPGRADE */
+
+
+
+/* =========================================
+   END OF OUR LITTLE UNIVERSE STYLES
+========================================= */
